@@ -2,6 +2,7 @@ import { dispose } from './audio.mjs';
 import { state, snd } from './core.mjs';
 import { $ } from './dom.mjs';
 import { api } from './api.mjs';
+import { initMascots } from './mascot.mjs';
 import { configureRenderer, render, renderCareer } from './render.mjs';
 import {
   pickCard,
@@ -104,4 +105,5 @@ if (location.search.includes('dev=1')) {
   import('./devshots.mjs');
 }
 
+await initMascots().catch(() => {});
 window.__CABO_READY__ = true;

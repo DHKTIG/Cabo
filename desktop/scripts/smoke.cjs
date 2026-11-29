@@ -230,6 +230,7 @@ async function main() {
           throw new Error('Timed out waiting for game UI: ' + JSON.stringify(debug));
         };
         await until(() => window.__CABO_READY__ === true && button('开始游戏'));
+        const homeMascotMounted = !!document.querySelector('.mascot-home .mascot-svg');
         window.__caboRequests = [];
         window.__caboErrors = [];
         window.addEventListener('error', (event) => window.__caboErrors.push(event.message));
@@ -287,6 +288,7 @@ async function main() {
         const initial = {
           danger: pick(danger),
           primary: pick(primary),
+          mascotMounted: !!document.querySelector('.mascot-companion .mascot-svg'),
           action: document.querySelector('#actions').innerText,
           layout: {
             viewport: { width: innerWidth, height: innerHeight },
@@ -296,13 +298,16 @@ async function main() {
           },
         };
 
-        return { ...initial, transition };
+        return { ...initial, transition, homeMascotMounted };
       })()`,
     });
     if (evaluation.exceptionDetails || !evaluation.result.value) {
       throw new Error(JSON.stringify({ details: evaluation.exceptionDetails || evaluation.result, runtimeEvents }));
     }
     const result = evaluation.result.value;
+    if (!result.homeMascotMounted || !result.mascotMounted) {
+      throw new Error(`Mascot SVG should mount on the start screen and table: ${JSON.stringify(result)}`);
+    }
     if (result.layout.scrollWidth > result.layout.viewport.width) {
       throw new Error(`Default layout overflows horizontally: ${result.layout.scrollWidth} > ${result.layout.viewport.width}`);
     }
@@ -361,6 +366,7 @@ async function main() {
         const seats = document.querySelector('.seats');
         const middle = document.querySelector('.middle');
         const me = document.querySelector('.me');
+        const mascot = document.querySelector('.mascot-companion');
         const buttons = [...actions.querySelectorAll('button')];
         const rect = element => {
           const box = element.getBoundingClientRect();
@@ -373,6 +379,7 @@ async function main() {
           tableScrollHeight: table.scrollHeight,
           dangerVisible: buttons.some(b => b.textContent.trim() === '喊 CABO'),
           primaryVisible: buttons.some(b => b.textContent.trim() === '摸牌堆'),
+          mascotRect: mascot ? rect(mascot) : null,
           order: {
             seatsBottom: seats.getBoundingClientRect().bottom,
             middleTop: middle.getBoundingClientRect().top,
@@ -397,6 +404,9 @@ async function main() {
     }
     if (!landscape.result.value.dangerVisible || !landscape.result.value.primaryVisible) {
       throw new Error(`Landscape layout lost action buttons: ${JSON.stringify(landscape.result.value)}`);
+    }
+    if (!landscape.result.value.mascotRect || landscape.result.value.mascotRect.bottom > landscape.result.value.order.actionsTop + 1) {
+      throw new Error(`Landscape mascot should stay above the action buttons: ${JSON.stringify(landscape.result.value)}`);
     }
     const order = landscape.result.value.order;
     if (order.seatsBottom > order.middleTop + 1 || order.middleBottom > order.meTop + 1 || order.meBottom > order.actionsTop + 1) {

@@ -39,7 +39,13 @@
     </section>
 
     <section class="me">
-      <div class="me-bar" id="meBar"></div>
+      <div class="me-main">
+        <div class="mascot-wrap">
+          <div class="mascot mascot-companion" data-mascot data-expression="idle" role="button" tabindex="0" aria-label="吉祥物：点击查看提示"></div>
+          <div class="mascot-hint" id="mascotHint" role="status" aria-live="polite"></div>
+        </div>
+        <div class="me-bar" id="meBar"></div>
+      </div>
       <div class="hand" id="myHand"></div>
     </section>
 
@@ -52,16 +58,7 @@
 <div class="overlay" id="startOverlay">
   <div class="panel">
     <div class="brand-mark">
-      <svg class="mist brand-mist" viewBox="0 0 64 64" aria-hidden="true">
-        <g class="puffs">
-          <circle class="pa" cx="25" cy="34" r="10"/><circle class="pa" cx="40" cy="34" r="10"/>
-          <circle class="pb" cx="32" cy="27" r="11"/><circle class="pc" cx="32" cy="39" r="12"/>
-        </g>
-        <circle class="core" cx="32" cy="36" r="13"/>
-        <circle class="eye" cx="28" cy="35" r="2.2"/><circle class="eye" cx="36" cy="35" r="2.2"/>
-        <circle class="glint" cx="28.7" cy="34.3" r=".7"/><circle class="glint" cx="36.7" cy="34.3" r=".7"/>
-        <path class="mouth" d="M30 40q2 1.6 4 0"/>
-      </svg>
+      <div class="mascot mascot-home" data-mascot data-expression="idle" aria-hidden="true"></div>
       <span class="brand-cabo">CABO</span>
       <span class="brand-sub">记住你的牌 · 压到最低 · 喊出来</span>
     </div>

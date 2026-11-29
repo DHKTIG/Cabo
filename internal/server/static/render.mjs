@@ -2,6 +2,7 @@ import { state, snd, reduceMotion } from './core.mjs';
 import { $, esc, tone, mistFigure, pct, cardFace, makeCard } from './dom.mjs';
 import { buildRecap, comboTier, RECAP_ICON } from './stats.mjs';
 import { comboFlare } from './effects.mjs';
+import { mountMascot, setMascotExpression, showMascotHint } from './mascot.mjs';
 
 let callbacks = {};
 
@@ -289,6 +290,7 @@ function renderActions() {
 
   if (state.view.phase === 'peek' && c.peek) {
     hint('先看自己 2 张牌，记住它们的位置');
+    showMascotHint('先看 2 张牌，记住位置。', `peek:${state.view.round}`);
     add('看牌', 'primary', () => { state.mode = 'peek'; state.picked = []; render(); });
     return;
   }
@@ -406,6 +408,18 @@ export function renderOverlay() {
   });
   html += '</div>';
   panel.innerHTML = html;
+  panel.classList.add('has-mascot');
+  const me = state.view.players[0];
+  const expression = state.view.gameOver
+    ? (state.view.winner === 0 ? 'happy' : 'sad')
+    : (me.roundPts <= 10 ? 'happy' : 'sad');
+  const mascot = document.createElement('div');
+  mascot.className = 'mascot mascot-result';
+  mascot.dataset.mascot = '';
+  mascot.dataset.expression = expression;
+  mascot.setAttribute('aria-hidden', 'true');
+  panel.prepend(mascot);
+  mountMascot(mascot).then(() => setMascotExpression(mascot, expression)).catch(() => {});
 
   const btn = document.createElement('button');
   btn.className = 'primary';

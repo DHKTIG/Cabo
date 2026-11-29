@@ -1,5 +1,6 @@
 import { state, snd, sleep, clamp, reduceMotion } from './core.mjs';
 import { $, tone, cardFace } from './dom.mjs';
+import { celebrateMascot, surpriseMascot } from './mascot.mjs';
 
 export function comboFlare(text, color, tier) {
   const chip = document.querySelector('.combo-chip');
@@ -357,6 +358,8 @@ export function playFlights(events) {
 // 喊 CABO：轻量水玻璃 callout，浮在喊话者座位旁边
 export function showCaboBanner(pid) {
   const who = typeof pid === 'number' ? pid : 0;
+  if (who === 0) celebrateMascot();
+  else surpriseMascot();
   const r = panelRect(who);
   if (!r) return;
 

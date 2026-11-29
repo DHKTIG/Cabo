@@ -4,6 +4,7 @@ import { api } from './api.mjs';
 import { comboTier } from './stats.mjs';
 import { render, renderCareer, renderSelection } from './render.mjs';
 import { toast, comboFlare, centerOf, circleWipe, doneBurst, syncFlash, playFlights, playEvents, pulseSeat } from './effects.mjs';
+import { resetMascotHints } from './mascot.mjs';
 
 /* ---------------- 交互 ---------------- */
 
@@ -255,6 +256,7 @@ export async function runAI() {
 }
 
 export async function startGame(e) {
+  resetMascotHints();
   const name = ($('nameInput').value || '').trim() || '玩家';
   let r;
   try {
@@ -282,6 +284,7 @@ export function restart(e) {
 }
 
 function restartNow() {
+  resetMascotHints();
   const ov = $('roundOverlay');
   ov.classList.add('hidden');
   ov.dataset.round = '';

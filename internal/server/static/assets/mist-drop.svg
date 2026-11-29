@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="150" y1="80" x2="372" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="0.28" stop-color="#F4F7F9" stop-opacity="0.96"/>
+      <stop offset="0.62" stop-color="#E5EDF2" stop-opacity="0.94"/>
+      <stop offset="1" stop-color="#F8FAFB" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="176" y1="104" x2="346" y2="414" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.52" stop-color="#DCE6EC"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="mistCyan" cx="0" cy="0" r="1" gradientTransform="translate(204 238) rotate(54) scale(126 112)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDEFF3" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#DDEFF3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mistLilac" cx="0" cy="0" r="1" gradientTransform="translate(314 316) rotate(-38) scale(120 104)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8E4F2" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#E8E4F2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="limb" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FBFCFD"/>
+      <stop offset="1" stop-color="#DCE6EC"/>
+    </linearGradient>
+    <filter id="shadow" x="70" y="42" width="382" height="430" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#7C8C9C" flood-opacity="0.22"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <g class="mascot-figure" filter="url(#shadow)">
+    <g class="mascot-arm mascot-arm-left">
+      <path d="M154 272C124 284 108 308 116 328C124 348 148 342 168 318" stroke="url(#limb)" stroke-width="34" stroke-linecap="round"/>
+    </g>
+    <g class="mascot-arm mascot-arm-right">
+      <path d="M358 272C388 284 404 308 396 328C388 348 364 342 344 318" stroke="url(#limb)" stroke-width="34" stroke-linecap="round"/>
+    </g>
+    <ellipse class="mascot-foot mascot-foot-left" cx="214" cy="418" rx="38" ry="24" fill="url(#limb)"/>
+    <ellipse class="mascot-foot mascot-foot-right" cx="298" cy="418" rx="38" ry="24" fill="url(#limb)"/>
+
+    <path class="mascot-body" d="M268 50C238 72 216 102 196 134C164 184 145 234 148 294C151 356 190 404 246 417C304 430 363 405 387 353C407 309 399 253 373 211C351 177 323 149 301 125C311 147 309 167 297 179C285 191 265 185 259 171C251 153 261 133 279 119C283 93 279 69 268 50Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="6"/>
+    <path d="M268 58C242 80 223 107 205 137C176 182 158 231 161 287C164 341 197 384 246 398" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.78"/>
+    <path d="M196 168C178 204 170 242 173 280" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" opacity="0.62"/>
+    <ellipse cx="211" cy="224" rx="58" ry="72" fill="url(#mistCyan)" filter="url(#soft)"/>
+    <ellipse cx="307" cy="320" rx="62" ry="58" fill="url(#mistLilac)" filter="url(#soft)"/>
+    <path d="M330 154C350 180 364 210 370 242" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.46"/>
+
+    <g class="mascot-face">
+      <g class="mascot-eyes-open">
+        <ellipse cx="220" cy="282" rx="10" ry="12" fill="#3E4650"/>
+        <ellipse cx="292" cy="282" rx="10" ry="12" fill="#3E4650"/>
+        <circle cx="223" cy="278" r="3" fill="#FFFFFF" fill-opacity="0.9"/>
+        <circle cx="295" cy="278" r="3" fill="#FFFFFF" fill-opacity="0.9"/>
+      </g>
+      <g class="mascot-eyes-blink">
+        <path d="M210 283Q220 291 230 283" stroke="#3E4650" stroke-width="6" stroke-linecap="round"/>
+        <path d="M282 283Q292 291 302 283" stroke="#3E4650" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g class="mascot-mouth mascot-mouth-smile">
+        <path d="M234 314C248 328 264 328 278 314" stroke="#59626D" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <g class="mascot-mouth mascot-mouth-open">
+        <ellipse cx="256" cy="320" rx="12" ry="15" fill="#59626D"/>
+        <ellipse cx="256" cy="326" rx="7" ry="5" fill="#D98B96"/>
+      </g>
+      <g class="mascot-mouth mascot-mouth-sad">
+        <path d="M236 326C248 314 264 314 276 326" stroke="#59626D" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

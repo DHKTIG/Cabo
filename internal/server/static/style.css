@@ -93,6 +93,113 @@ button, .card { -webkit-tap-highlight-color: transparent; touch-action: manipula
 
 .hidden { display: none !important; }
 
+/* ---------- 吉祥物 ---------- */
+
+.mascot { display: inline-block; line-height: 0; flex: 0 0 auto; }
+.mascot-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: center bottom;
+  animation: mascotFloat 3.4s ease-in-out infinite;
+}
+.mascot-home { width: 104px; height: 104px; margin: 0 auto 10px; }
+.mascot-companion { width: 52px; height: 52px; cursor: pointer; outline: none; border-radius: 50%; }
+.mascot-companion:focus-visible { box-shadow: 0 0 0 3px rgba(124, 138, 214, 0.28); }
+.mascot-wrap { position: relative; display: inline-flex; flex: 0 0 auto; }
+.mascot-result { position: absolute; top: -14px; right: 16px; width: 78px; height: 78px; pointer-events: none; }
+.has-mascot { position: relative; padding-top: 54px; }
+
+.mascot-eyes-open {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascotBlink 5.6s ease-in-out infinite;
+}
+.mascot-eyes-blink,
+.mascot-mouth-open,
+.mascot-mouth-sad { display: none; }
+.mascot[data-expression="happy"] .mascot-mouth-smile,
+.mascot[data-expression="surprised"] .mascot-mouth-smile,
+.mascot[data-expression="sad"] .mascot-mouth-smile { display: none; }
+.mascot[data-expression="happy"] .mascot-mouth-open,
+.mascot[data-expression="surprised"] .mascot-mouth-open,
+.mascot[data-expression="sad"] .mascot-mouth-sad { display: block; }
+.mascot[data-expression="sad"] .mascot-eyes-open { transform: rotate(-4deg); }
+
+.mascot-arm { transform-box: fill-box; transform-origin: center bottom; }
+.mascot.is-celebrating .mascot-svg { animation: mascotCelebrate 0.72s var(--e-spring) 2; }
+.mascot.is-celebrating .mascot-arm-left { animation: mascotArmLeft 0.72s var(--e-spring) 2; }
+.mascot.is-celebrating .mascot-arm-right { animation: mascotArmRight 0.72s var(--e-spring) 2; }
+.mascot.is-surprised .mascot-svg { animation: mascotSurprise 0.46s var(--e-spring); }
+.mascot.is-bouncing .mascot-svg { animation: mascotBounce 0.46s var(--e-spring); }
+
+.mascot-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 12;
+  width: max-content;
+  max-width: 210px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 28px -14px rgba(30, 50, 80, 0.42), inset 0 0 0 1px rgba(124, 138, 214, 0.12);
+  backdrop-filter: blur(12px) saturate(1.08);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.2s var(--e-out), transform 0.24s var(--e-spring);
+  pointer-events: none;
+}
+.mascot-hint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  transform: translate(-50%, -5px) rotate(45deg);
+}
+.mascot-hint.show { opacity: 1; transform: translate(-50%, 0); }
+
+@keyframes mascotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes mascotBlink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.08); }
+}
+@keyframes mascotCelebrate {
+  0%, 100% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(-16px) scale(1.04, 0.98); }
+  68% { transform: translateY(2px) scale(0.98, 1.03); }
+}
+@keyframes mascotSurprise {
+  0%, 100% { transform: translateY(0) scale(1); }
+  42% { transform: translateY(-8px) scale(1.06); }
+}
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-7px) scale(1.03); }
+}
+@keyframes mascotArmLeft {
+  0%, 100% { transform: rotate(0); }
+  45% { transform: rotate(24deg); }
+}
+@keyframes mascotArmRight {
+  0%, 100% { transform: rotate(0); }
+  45% { transform: rotate(-24deg); }
+}
+
 #app {
   position: relative;
   z-index: 1;
@@ -554,6 +661,15 @@ button, .card { -webkit-tap-highlight-color: transparent; touch-action: manipula
   flex-direction: column;
   align-items: center;
   gap: clamp(6px, 1.4vh, 12px);
+}
+
+.me-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .me-bar {
@@ -1359,15 +1475,6 @@ button, .card { -webkit-tap-highlight-color: transparent; touch-action: manipula
 
 .brand-mark { text-align: center; margin-bottom: 24px; }
 
-.brand-mist {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 6px;
-  display: block;
-  --mist-a: #cfe3f2; --mist-b: #e2f0fa; --mist-c: #d5e8f6;
-  --mist-core: #f4f9fd; --mist-ink: #5b6b7a;
-}
-
 .brand-cabo {
   display: block;
   font-size: 36px;
@@ -2000,6 +2107,10 @@ button, .card { -webkit-tap-highlight-color: transparent; touch-action: manipula
   .middle { gap: 18px; }
   .pending-slot { min-width: 70px; }
   .me-bar { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 4px 8px 4px 5px; font-size: 10px; }
+  .me-main { gap: 6px; }
+  .mascot-home { width: 76px; height: 76px; }
+  .mascot-companion { width: 44px; height: 44px; }
+  .mascot-result { width: 64px; height: 64px; }
   .me-bar .avatar { width: 24px; height: 24px; }
   .me-est { font-size: 9px; padding: 2px 6px; }
   .turn-badge { font-size: 9px; padding: 2px 7px; }
@@ -2072,6 +2183,10 @@ button, .card { -webkit-tap-highlight-color: transparent; touch-action: manipula
   .pending-hint { font-size: 8.5px; letter-spacing: 1px; }
 
   .table > .me { grid-area: me; flex-direction: row; justify-content: center; align-items: center; gap: 10px; min-width: 0; }
+  .me-main { gap: 6px; }
+  .mascot-companion { width: 40px; height: 40px; }
+  .mascot-result { width: 62px; height: 62px; }
+  .mascot-hint { max-width: 180px; padding: 6px 9px; font-size: 9.5px; }
   .me-bar { flex: 0 1 260px; max-width: 260px; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 4px 8px 4px 5px; font-size: 10px; }
   .me-bar .avatar { width: 20px; height: 20px; }
   .me-est { font-size: 9px; padding: 2px 6px; }
@@ -2100,7 +2215,7 @@ button, .card { -webkit-tap-highlight-color: transparent; touch-action: manipula
     overflow-x: hidden;
   }
   #startOverlay .brand-mark { grid-area: brand; display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; margin-bottom: 0; text-align: left; }
-  #startOverlay .brand-mist { grid-column: 1; grid-row: 1 / 3; width: 54px; height: 54px; margin: 0; }
+  #startOverlay .mascot-home { grid-column: 1; grid-row: 1 / 3; width: 54px; height: 54px; margin: 0; }
   #startOverlay .brand-cabo { grid-column: 2; font-size: 28px; letter-spacing: 8px; text-indent: 8px; text-align: left; }
   #startOverlay .brand-sub { grid-column: 2; margin-top: 2px; font-size: 10px; text-align: left; }
   #startOverlay .setup-fields { grid-area: fields; min-width: 0; }
@@ -2137,4 +2252,10 @@ button, .card { -webkit-tap-highlight-color: transparent; touch-action: manipula
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
+  .mascot-svg,
+  .mascot-eyes-open,
+  .mascot.is-celebrating .mascot-svg,
+  .mascot.is-celebrating .mascot-arm,
+  .mascot.is-surprised .mascot-svg,
+  .mascot.is-bouncing .mascot-svg { animation: none !important; }
 }
